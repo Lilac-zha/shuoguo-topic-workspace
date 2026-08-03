@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source",
+  "type": "object",
+  "required": [
+    "title",
+    "sourceType"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceType": {
+      "enum": [
+        "official",
+        "paper",
+        "article",
+        "video",
+        "book",
+        "user",
+        "generated_demo"
+      ]
+    },
+    "credibility": {
+      "enum": [
+        "high",
+        "medium",
+        "unrated"
+      ]
+    },
+    "excerpt": {
+      "type": "string"
+    }
+  }
+}

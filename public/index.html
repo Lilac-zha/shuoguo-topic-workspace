@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="硕果：把陌生主题转化为可维护、可应用的专题知识成果">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>硕果 · 专题知识工作台</title>
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png">
+  <link rel="preload" as="image" href="/assets/logo-mark.png">
+  <link rel="preload" as="image" href="/assets/mascot.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="brand-splash" class="brand-splash" aria-label="硕果正在启动">
+    <button class="splash-skip" type="button" aria-label="跳过开屏">跳过</button>
+    <div class="splash-copy">
+      <img class="splash-logo" src="/assets/logo-mark.png" alt="">
+      <div class="splash-wordmark">硕果</div>
+      <p>把探索沉淀为成果</p>
+      <div class="splash-route" aria-hidden="true"><i></i><span></span><i></i><span></span><i class="fruit"></i></div>
+    </div>
+    <img class="splash-mascot" src="/assets/mascot.png" alt="硕果知识向导">
+  </div>
+  <div id="app" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="modal"><div id="modal-body"></div></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

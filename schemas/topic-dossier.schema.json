@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TopicDossier",
+  "type": "object",
+  "required": [
+    "title",
+    "purpose",
+    "level",
+    "timeBudget"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "timeBudget": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 240
+    },
+    "status": {
+      "enum": [
+        "active",
+        "archived"
+      ]
+    },
+    "overview": {
+      "type": ["object", "null"],
+      "properties": {
+        "positioning": { "type": "string" },
+        "overview": { "type": "string" },
+        "readingStrategy": { "type": "array", "items": { "type": "string" } },
+        "pathLogic": { "type": "array", "items": { "type": "object" } },
+        "successCriteria": { "type": "array", "items": { "type": "string" } },
+        "caveat": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KnowledgeNode",
+  "type": "object",
+  "required": [
+    "title",
+    "summary",
+    "position"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "nodeType": {
+      "enum": ["foundation", "concept", "process", "decision", "practice", "reflection"]
+    },
+    "whyItMatters": { "type": "string" },
+    "keyQuestions": { "type": "array", "items": { "type": "string" } },
+    "completionCriteria": { "type": "string" },
+    "status": {
+      "enum": [
+        "unread",
+        "reading",
+        "understood",
+        "needs_review"
+      ]
+    },
+    "parentId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "detailStatus": {
+          "enum": ["outline", "ready"]
+        },
+        "evidenceMode": {
+          "enum": ["model_only", "source_grounded"]
+        },
+        "readingMinutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "intro": { "type": "string" },
+        "learningGoals": { "type": "array", "items": { "type": "string" } },
+        "keyTakeaways": { "type": "array", "items": { "type": "string" } },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "body": { "type": "string" },
+              "bullets": { "type": "array", "items": { "type": "string" } },
+              "microExample": { "type": "string" }
+            }
+          }
+        },
+        "whyItMatters": { "type": "string" },
+        "framework": { "type": "object" },
+        "comparison": { "type": ["object", "null"] },
+        "glossary": { "type": "array", "items": { "type": "object" } },
+        "actionChecklist": { "type": "array", "items": { "type": "string" } },
+        "furtherQuestions": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
